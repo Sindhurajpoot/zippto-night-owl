@@ -1,0 +1,47 @@
+Q1
+ count_star()
+       316981
+Q2
+     city     net_gmv
+Bengaluru 32123771.74
+   Mumbai 29164027.49
+ Gurugram 17017372.66
+Hyderabad 16815852.52
+Q3
+ round(((100.0 * count_star() FILTER (WHERE (period = 'night'))) / count_star()), 2)
+                                                                               16.89
+Q4
+period  round(avg(gmv), 2)
+   day              575.30
+ night              475.08
+Q5
+period  round((100 * avg(CAST((delivered_minutes <= promised_minutes) AS INTEGER))), 2)
+   day                                                                            66.58
+ night                                                                            80.31
+Q6
+period  round(((v - CASE  WHEN ((period = 'night')) THEN ((SELECT sum("cost") FROM store_nights)) ELSE 0 END) / n), 2)
+   day                                                                                                           97.17
+ night                                                                                                          -21.52
+Q7
+     city  cm_per_order
+Hyderabad        -52.14
+ Gurugram        -50.65
+   Mumbai         -9.41
+Bengaluru         -1.77
+Q8
+ round((100 * avg(CAST((n >= 2) AS INTEGER))), 2)  count_star()
+                                            85.72          8968
+Q9
+period  round(((100 * sum(refund)) / sum(gmv)), 3)
+   day                                       1.810
+ night                                       2.719
+Q10
+ (count_star() - count(DISTINCT "row"(order_id, status)))
+                                                     3702
+Q11
+ count_star()
+       102224
+Q12
+            g  users     n  per_user
+      control  20902 13589    0.6501
+free_delivery  21098 15754    0.7467
