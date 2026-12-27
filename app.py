@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pandas as pd
 import streamlit as st
 
 from data_loader import (
@@ -132,5 +133,11 @@ with st.sidebar:
         ":material/info: All timestamps unified to IST. Night store cost (₹2,300/store-night) "
         "reconciles 100% with `store_nights.csv`."
     )
+    st.subheader("Experiment: weekly lift in night orders (%), all users")
+    st.line_chart(pd.read_csv("data/weekly_lift.csv").set_index("week")["lift_pct"])
+    st.subheader("Margin per order (₹) by hour band and city, since launch")
+    st.dataframe(pd.read_csv("data/margin_band_city.csv").set_index("band"))
+    st.subheader("4-week night order forecast")
+    st.line_chart(pd.read_csv("data/forecast.csv").set_index("date"))
 
 pg.run()
